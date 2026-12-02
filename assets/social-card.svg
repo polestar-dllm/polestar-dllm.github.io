@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Polestar — Faster diffusion LLMs</title>
+  <desc>Polestar, faster diffusion LLMs. NeurIPS 2026.</desc>
+  <rect width="1200" height="630" fill="#101719"/>
+  <text x="543" y="326" text-anchor="middle" font-family="Georgia, serif" font-size="228" letter-spacing="-10" fill="#e7eef2">Polestar</text>
+  <path d="M1030 160 1043 195 1078 208 1043 221 1030 256 1017 221 982 208 1017 195Z" fill="#76b900"/>
+  <text x="600" y="444" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" fill="#c0cdd5">Faster diffusion LLMs</text>
+  <text x="600" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#b0dd6e">NeurIPS 2026</text>
+</svg>
