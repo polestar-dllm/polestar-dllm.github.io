@@ -36,13 +36,43 @@
   const hero = document.querySelector('.hero');
   const demo = hero?.querySelector('.hero-demo');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!hero || !demo || motion.matches) return;
-  const observer = new MutationObserver(() => {
-    if (hero.dataset.introStar !== 'twinkling') return;
-    observer.disconnect();
-    if (motion.matches || document.hidden) return;
+  if (!hero || !demo) return;
+  const interval = 8000;
+  let ready = false, active = false, hasPlayed = false, timer = null;
+  let inView = !('IntersectionObserver' in window);
+  const eligible = () => ready && inView && !document.hidden && !motion.matches && hero.dataset.introState === 'complete';
+  function play() {
+    timer = null;
+    if (!eligible()) { sync(); return; }
+    hasPlayed = true;
     demo.classList.add('demo-attention');
-    demo.addEventListener('animationend', () => demo.classList.remove('demo-attention'), {once: true});
+    timer = window.setTimeout(play, interval);
+  }
+  function sync() {
+    const next = eligible();
+    if (next === active) return;
+    active = next;
+    window.clearTimeout(timer);
+    timer = null;
+    if (!active) { demo.classList.remove('demo-attention'); return; }
+    if (!hasPlayed) play();
+    else timer = window.setTimeout(play, interval);
+  }
+  demo.addEventListener('animationend', event => {
+    if (event.animationName === 'demo-entry-glow') demo.classList.remove('demo-attention');
   });
-  observer.observe(hero, {attributes: true, attributeFilter: ['data-intro-star']});
+  const observer = new MutationObserver(() => {
+    if (hero.dataset.introStar === 'twinkling') ready = true;
+    sync();
+  });
+  observer.observe(hero, {attributes: true, attributeFilter: ['data-intro-star', 'data-intro-state']});
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .25);
+      sync();
+    }, {threshold: [0, .25]});
+    visibility.observe(demo);
+  }
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
 })();
